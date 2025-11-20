@@ -1,19 +1,28 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Main;
 
 import Contraller.Contraller;
 import View.Chat;
-/**
- *
- * @author Sukhitha
- */
+import javax.swing.JFrame;
+
 public class Main {
-    public static void main (String[]args){
+    public static void main(String[] args) {
+
+        // Load FlatLaf theme
+        com.formdev.flatlaf.FlatDarkLaf.setup();
+
         Contraller controller = new Contraller();
-        controller.addChatWindow(new Chat(controller, "Panda"));
-}
-    
+
+        // Create Chat panel
+        Chat chatPanel = new Chat(controller, "Panda");
+
+        // Create a window for the panel
+        JFrame frame = new JFrame("Chat - Panda");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setContentPane(chatPanel);
+        frame.pack();
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+
+        controller.addChatWindow(chatPanel);
+    }
 }
